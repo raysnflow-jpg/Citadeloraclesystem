@@ -1,0 +1,77 @@
+# citadel-system-file.yaml
+# Published: 2026-11-30T19:24:00Z
+# asset scope: Jay-553A + DEEP-24000 + FREIGHT-PAD
+# Raysnflow L.L.C. / Project Juniper
+
+schema_version: "2.0-published"
+namespace: "citadel-kj-gate"
+
+coupling_event_loads:
+  - variant: "kj-map-rf5"
+    band_GHz: [4.8, 5.2]
+    load_type: "impedance + pulse"
+    residuals: { e_Z: 0.035, e_alpha: 0.040, e_Q: 0.050 }
+    status: "active"
+  - variant: "kj-map-rf30"
+    band_GHz: [29.5, 30.5]
+    load_type: "layered impedance + propagation"
+    residuals: { e_Z: 0.030, e_alpha: 0.035, e_prop: 0.035 }
+    status: "active"
+
+geoconductive_variants:
+  - id: "GEO-SHIFT-DATA-001"
+    type: "geoconductive_shift_log"
+    residuals: { e_sigma: 0.040, e_alpha: 0.040, e_Q: 0.050 }
+    tier_rule: "DATA only on verified stations"
+  - id: "MEMBRANE-POTENTIAL"
+    type: "potential_energy_stabilization"
+    residuals: { e_epsilon: 0.028, e_V: 0.032, deltaT: 0.4 }
+    applies_to: ["DEEP-24000", "FREIGHT-PAD"]
+
+node_development_variants:
+  - id: "epoch-signal-node"
+    mode: "DEV_ACCESS"
+    thresholds: { runtime_h: 72, packet_loss_pct: 2, CV: 0.05 }
+    parent: "equipment_block or return_confirmation"
+    tier_rule: "DEV_TRACE until field gate"
+
+connectors_integration:
+  status: "COMMITTED"
+  commit_utc: "2026-11-30T19:24:00Z"
+  variables:
+    - connector_id: "rf-interface"
+      type: "signal"
+      maps_to: ["kj-map-rf5", "kj-map-rf30"]
+      residual_e_Z_5ghz: 0.035
+      residual_e_Z_30ghz: 0.030
+      tier: "DATA"
+    - connector_id: "membrane-pad"
+      type: "potential"
+      maps_to: ["MEMBRANE-POTENTIAL", "FREIGHT-PAD"]
+      e_V_threshold: 0.032
+      e_epsilon_threshold: 0.028
+      DOT_flag: true
+      tier: "HOLD"
+    - connector_id: "node-dev"
+      type: "diagnostic"
+      maps_to: ["epoch-signal-node"]
+      heartbeat_s: 60
+      packet_loss_max: 0.02
+      runtime_h_min: 72
+      tier: "DEV_TRACE"
+    - connector_id: "geo-shift"
+      type: "geoconductive"
+      maps_to: ["GEO-SHIFT-DATA-001"]
+      e_sigma_threshold: 0.040
+      e_alpha_threshold: 0.040
+      tier: "DATA"
+
+explorer_log_policy:
+  marker_format: "CITADEL|{asset}|{variant}|{tier}|{station_or_utc}|{sha256_short}|{explore_tag}"
+  tags: [DOE_EMPHASIS, BENCH_TRACE, DEV_ACCESS, FIELD_HOLD, 30GHZ_PROP, MEMBRANE_POTENTIAL, INTEGRATION]
+  silent_on_HOLD: true
+
+workbench_notes:
+  site: "Jay-553A Phase-1 re-entry primary"
+  deep_variant: "DEEP-24000 separate"
+  intelligence_layer: "Raysnflow measure-first; no synthetic-to-DATA shortcut"
