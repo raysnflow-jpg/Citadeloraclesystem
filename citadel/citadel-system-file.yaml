@@ -1,9 +1,10 @@
 # citadel-system-file.yaml
 # Published: 2026-11-30T19:24:00Z
+# Updated: 2026-11-30T19:37:00Z
 # asset scope: Jay-553A + DEEP-24000 + FREIGHT-PAD
 # Raysnflow L.L.C. / Project Juniper
 
-schema_version: "2.0-published"
+schema_version: "2.1-autonomous"
 namespace: "citadel-kj-gate"
 
 coupling_event_loads:
@@ -66,9 +67,62 @@ connectors_integration:
       e_alpha_threshold: 0.040
       tier: "DATA"
 
+autonomous_variants:
+  next_variant:
+    variant_id: "AUTO-PULSE-NEXT"
+    operation: "autonomous_pulse_charge"
+    timestamp: "2026-11-30T19:34:00Z"
+    inherits: ["PULSE_CHARGE", "FREIGHT-PAD", "epoch-signal-node"]
+    variables_set:
+      coherence_min: 0.92
+      e_C: 0.028
+      e_trans: 0.050
+      autonomy_flag: true
+      parent_required: "membrane_potential DATA"
+    status: "DEV_TRACE"
+    build_step: "autonomous_outcome_arm"
+  table_score:
+    - variant: "AUTO-PULSE-01"
+      coherence: 0.94
+      residuals_clear: true
+      parent_status: "DATA"
+      autonomy_score: 0.91
+      tier: "DATA"
+    - variant: "AUTO-PULSE-02"
+      coherence: 0.88
+      residuals_clear: false
+      parent_status: "HOLD"
+      autonomy_score: 0.62
+      tier: "HOLD"
+    - variant: "AUTO-PULSE-03"
+      coherence: 0.96
+      residuals_clear: true
+      parent_status: "DATA"
+      autonomy_score: 0.95
+      tier: "DATA"
+    - variant: "AUTO-NODE-01"
+      coherence: 0.91
+      residuals_clear: true
+      parent_status: "DEV_TRACE"
+      autonomy_score: 0.78
+      tier: "DEV_TRACE"
+    - variant: "AUTO-FREIGHT-01"
+      coherence: 0.93
+      residuals_clear: true
+      parent_status: "USER_REPORTED"
+      autonomy_score: 0.87
+      tier: "HOLD"
+    - variant: "AUTO-PULSE-NEXT"
+      coherence: null
+      residuals_clear: false
+      parent_status: "DEV_TRACE"
+      autonomy_score: null
+      tier: "DEV_TRACE"
+  scoring_rule: "Autonomy score = 0.5*coherence + 0.3*residual_clear + 0.2*parent; ≥0.85 and parent DATA to promote"
+
 explorer_log_policy:
   marker_format: "CITADEL|{asset}|{variant}|{tier}|{station_or_utc}|{sha256_short}|{explore_tag}"
-  tags: [DOE_EMPHASIS, BENCH_TRACE, DEV_ACCESS, FIELD_HOLD, 30GHZ_PROP, MEMBRANE_POTENTIAL, INTEGRATION]
+  tags: [DOE_EMPHASIS, BENCH_TRACE, DEV_ACCESS, FIELD_HOLD, 30GHZ_PROP, MEMBRANE_POTENTIAL, INTEGRATION, AUTONOMOUS]
   silent_on_HOLD: true
 
 workbench_notes:
