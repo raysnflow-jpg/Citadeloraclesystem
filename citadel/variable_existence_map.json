@@ -1,0 +1,206 @@
+{
+  "band_GHz_5": {
+    "scope": "coupling",
+    "defined_in": [
+      "yaml:coupling_event_loads[kj-map-rf5]"
+    ],
+    "type_hint": "tuple[float, float]",
+    "baseline": [
+      4.8,
+      5.2
+    ],
+    "residual": 0.035,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "078b7188f9bd"
+  },
+  "band_GHz_30": {
+    "scope": "coupling",
+    "defined_in": [
+      "yaml:coupling_event_loads[kj-map-rf30]"
+    ],
+    "type_hint": "tuple[float, float]",
+    "baseline": [
+      29.5,
+      30.5
+    ],
+    "residual": 0.03,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "59ce3cc5693a"
+  },
+  "coherence_min": {
+    "scope": "autonomous",
+    "defined_in": [
+      "yaml:next_coupling_event",
+      "yaml:autonomous_variants"
+    ],
+    "type_hint": "float",
+    "baseline": 0.92,
+    "residual": null,
+    "threshold": 0.92,
+    "dependencies": [
+      "e_Z_5",
+      "e_V",
+      "e_Z_30",
+      "e_epsilon"
+    ],
+    "hash": "f63bee55a0e1"
+  },
+  "e_Z_5": {
+    "scope": "coupling",
+    "defined_in": [
+      "yaml:next_coupling_event.residuals"
+    ],
+    "type_hint": "float",
+    "baseline": null,
+    "residual": 0.035,
+    "threshold": null,
+    "dependencies": [
+      "band_GHz_5"
+    ],
+    "hash": "4e8a3de3387a"
+  },
+  "e_Z_30": {
+    "scope": "coupling",
+    "defined_in": [
+      "yaml:next_coupling_event.residuals"
+    ],
+    "type_hint": "float",
+    "baseline": null,
+    "residual": 0.03,
+    "threshold": null,
+    "dependencies": [
+      "band_GHz_30"
+    ],
+    "hash": "dc7d12971f85"
+  },
+  "e_sigma": {
+    "scope": "geo",
+    "defined_in": [
+      "yaml:geoconductive_variants[GEO-SHIFT-DATA-001]"
+    ],
+    "type_hint": "float",
+    "baseline": null,
+    "residual": 0.04,
+    "threshold": 0.04,
+    "dependencies": [],
+    "hash": "4493a7cc913c"
+  },
+  "e_alpha": {
+    "scope": "geo",
+    "defined_in": [
+      "yaml:geoconductive_variants"
+    ],
+    "type_hint": "float",
+    "baseline": null,
+    "residual": 0.04,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "14c6f1fc08ef"
+  },
+  "e_epsilon": {
+    "scope": "connector",
+    "defined_in": [
+      "yaml:MEMBRANE-POTENTIAL",
+      "yaml:connectors_integration"
+    ],
+    "type_hint": "float",
+    "baseline": null,
+    "residual": 0.028,
+    "threshold": 0.028,
+    "dependencies": [],
+    "hash": "5c20733fc2ca"
+  },
+  "e_V": {
+    "scope": "connector",
+    "defined_in": [
+      "yaml:MEMBRANE-POTENTIAL"
+    ],
+    "type_hint": "float",
+    "baseline": null,
+    "residual": 0.032,
+    "threshold": 0.032,
+    "dependencies": [],
+    "hash": "19c492506321"
+  },
+  "runtime_h": {
+    "scope": "node",
+    "defined_in": [
+      "yaml:node_development_variants[epoch-signal-node]"
+    ],
+    "type_hint": "float",
+    "baseline": 72,
+    "residual": null,
+    "threshold": 72,
+    "dependencies": [],
+    "hash": "fc2052309a05"
+  },
+  "packet_loss_pct": {
+    "scope": "node",
+    "defined_in": [
+      "yaml:node_development_variants"
+    ],
+    "type_hint": "float",
+    "baseline": 2,
+    "residual": null,
+    "threshold": 2,
+    "dependencies": [],
+    "hash": "72546ca9c407"
+  },
+  "heartbeat_s": {
+    "scope": "node",
+    "defined_in": [
+      "yaml:connectors_integration[node-dev]"
+    ],
+    "type_hint": "int",
+    "baseline": 60,
+    "residual": null,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "b824a2d9ba84"
+  },
+  "node_spacing_rule": {
+    "scope": "baseline",
+    "defined_in": [
+      "py:VARIABLE_BASELINE",
+      "py:RANKING_FREEZE"
+    ],
+    "type_hint": "tuple[float, float]",
+    "baseline": [
+      8,
+      10
+    ],
+    "residual": null,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "0c8f10739ef4"
+  },
+  "prototype_node_count": {
+    "scope": "baseline",
+    "defined_in": [
+      "py:VARIABLE_BASELINE"
+    ],
+    "type_hint": "tuple[int, int]",
+    "baseline": [
+      6,
+      9
+    ],
+    "residual": null,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "50674dfa867c"
+  },
+  "node_filter": {
+    "scope": "baseline",
+    "defined_in": [
+      "py:VARIABLE_BASELINE"
+    ],
+    "type_hint": "str",
+    "baseline": "6-out-of-10",
+    "residual": null,
+    "threshold": null,
+    "dependencies": [],
+    "hash": "6d2c05b7f3b3"
+  }
+}
